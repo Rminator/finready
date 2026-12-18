@@ -1,8 +1,10 @@
 # finready
 
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 Interpretable finance data-readiness checks, a synthetic-ledger generator with known ground truth, graded defect injectors, and a harness for testing whether a readiness score predicts how badly AI-assisted analytics and forecasting degrade.
 
-Status: **v0.1 pilot**. Everything here is synthetic and seed-generated. No real company data, code or systems were used. Choose a license before publishing (none is set yet).
+Status: **v0.1 pilot**. Everything here is synthetic and seed-generated. No real company data, code or systems were used. Licensed under [Apache-2.0](LICENSE).
 
 ## What is in the box
 
