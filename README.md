@@ -40,6 +40,16 @@ Read `results/pilot_summary.md` for the full tables. In short:
 - Where finance checks add something: among the 143 ledgers where the generic score is a perfect 1.0, reconciliation gaps, late postings and definition drift still caused damage that only the finance-specific checks could see (rho about 0.19 to 0.23).
 - Reconciliation gap, duplicates, unit/currency and missing values each had a within-family rank correlation of 0.92 to 0.97 with damage, but defects and checks were co-designed, so that agreement is partly by construction.
 
+## Confirmatory result (PREREGISTRATION.md v1; seeds 100-109; 530 conditions)
+
+Pre-registered and committed before the data existed (see `results/PREREG.sha256`, git history). Full table: `results_confirmatory/confirmatory_summary.md`.
+
+- H1 (finance checks add signal where generic checks see nothing): supported in the mart view (rho 0.12, Holm p 0.02), not supported in the gl view (rho 0.085, interval touches 0, Holm p 0.09). Weak, borderline evidence.
+- H2 (weighted finance composite beats the generic score overall): **not supported**, as expected. Generic-DQ rho about 0.64 vs weighted composite about 0.39.
+- H3 (weighted composite beats completeness-only): supported in both views.
+- H4 (restatements and lineage breaks do not hurt forecasts): supported.
+- Ten replicate ledgers; intervals are approximate. Synthetic data, forecasting only, no LLM results.
+
 ## Known limits (please keep these when citing)
 
 - Defects and checks were designed together; an independent defect taxonomy or real-world incident data is needed for external validity.
