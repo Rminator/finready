@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finready"
+version = "0.1.0"
+description = "Interpretable finance data-readiness checks, synthetic ledger generator and defect injectors for evaluating AI-assisted analytics and forecasting."
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "statsmodels", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

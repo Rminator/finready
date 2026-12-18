@@ -1,0 +1,75 @@
+# finready
+
+Interpretable finance data-readiness checks, a synthetic-ledger generator with known ground truth, graded defect injectors, and a harness for testing whether a readiness score predicts how badly AI-assisted analytics and forecasting degrade.
+
+Status: **v0.1 pilot**. Everything here is synthetic and seed-generated. No real company data, code or systems were used. Choose a license before publishing (none is set yet).
+
+## What is in the box
+
+| Module | Purpose |
+|---|---|
+| `generator.py` | Synthetic general ledger, revenue and expense sub-ledgers, reporting mart, lineage table, change log, close calendar, governed metric catalog. The clean ledger is consistent by construction. |
+| `checks.py` | Eight checks, each scoring 0 to 1 and explaining what is wrong: reconciliation, metric consistency, timeliness, restatement, lineage, key integrity, unit/currency, completeness. |
+| `injectors.py` | Eight seeded defect injectors (one per check), graded by level, combinable. |
+| `forecasting.py` | Rolling-origin one-step revenue forecasts (ETS, seasonal naive, OLS trend plus seasonality), judged against clean ground truth. |
+| `qa.py` | Question set plus SQLite execution harness for text-to-SQL models, with `schema_only` and `semantic_layer` prompt conditions. Bring your own model: `model_fn(prompt, question) -> sql`. The bundled `reference_model` is a rule-based stand-in, **not an LLM**. |
+| `experiment.py` | The pilot experiment and its analysis. |
+
+## Quick start
+
+```bash
+pip install -e ".[test]"
+pytest                                   # 39 tests
+python -m finready.experiment --reps 5 --out results   # about 6 minutes on 2 cores
+python -m finready.experiment --from-csv --out results # re-analyze without rerunning
+```
+
+```python
+from finready import generate_ledger, inject_combined, readiness_report
+clean = generate_ledger(seed=0)
+damaged = inject_combined(clean, {"recon_gap": 0.2, "late_posting": 0.3}, seed=0)
+print(readiness_report(damaged)["scores"])
+```
+
+## Pilot result (forecasting task, 5 replicate ledgers, 265 conditions)
+
+Read `results/pilot_summary.md` for the full tables. In short:
+
+- The finance composite (equal-weight mean of eight checks) ranked forecast damage only weakly (Spearman about 0.3). A generic mean of completeness, key integrity and unit/currency did better overall (about 0.75). The finance-specific subset alone was slightly negative overall. **So the first pilot does not show the finance-specific score beating a generic one.**
+- Why: forecast damage here is dominated by unit/currency errors, duplicates, reconciliation gaps and missing amounts. Undocumented restatements (symmetric noise averages out) and lineage breaks did not hurt forecasts at all, yet they lower the composite.
+- Where finance checks add something: among the 143 ledgers where the generic score is a perfect 1.0, reconciliation gaps, late postings and definition drift still caused damage that only the finance-specific checks could see (rho about 0.19 to 0.23).
+- Reconciliation gap, duplicates, unit/currency and missing values each had a within-family rank correlation of 0.92 to 0.97 with damage, but defects and checks were co-designed, so that agreement is partly by construction.
+
+## Known limits (please keep these when citing)
+
+- Defects and checks were designed together; an independent defect taxonomy or real-world incident data is needed for external validity.
+- Synthetic data, one forecasting task, five replicate ledgers. No LLM results yet: the QA harness is built and tested, but no language model has been run through it.
+- Equal weights are a placeholder. Alternative aggregations in the summary were chosen after seeing the data and are exploratory only; pre-register before testing on fresh seeds.
+- Cell-level completeness is deliberately low-sensitivity (a null amount is one cell among many); the harness shows the cost of that.
+- A performance-based score in the style of Jouseau et al. is not implemented; baselines are completeness-only and a generic-DQ mean. No ISO/IEC 5259-2 implementation is included (the standard is paywalled and was not read in full).
+
+## Using a real model in the QA harness
+
+```python
+from finready import generate_ledger, inject
+from finready.qa import build_questions, run_qa
+
+clean = generate_ledger(seed=0)
+questions = build_questions(clean, n_periods=15)
+
+def my_model(prompt: str, question: str) -> str:
+    ...  # call your LLM; return ONE SQLite SELECT query as plain text
+
+damaged = inject(clean, "metric_drift", 0.3, seed=0)
+for cond in ("schema_only", "semantic_layer"):
+    print(cond, run_qa(damaged, questions, my_model, cond)["correct"].mean())
+```
+
+Queries run in a read-only in-memory SQLite database; malformed SQL counts as a miss.
+
+## Next steps
+
+1. Pre-register hypotheses and weights; rerun on fresh seeds.
+2. Run two or three LLMs through the QA harness, repeated for variance, with and without the semantic layer.
+3. Add combined and more realistic (non-uniform, correlated) defects; add a performance-based baseline.
+4. Re-check prior work in full text before any claims of novelty (Budach et al., Jouseau et al., Maurino).
