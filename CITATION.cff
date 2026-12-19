@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "finready"
+abstract: "Interpretable finance data-readiness checks, synthetic ledger generator and defect injectors for evaluating AI-assisted analytics and forecasting."
+authors:
+  - family-names: "Gaonkar"
+    given-names: "Nitin"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/Rminator/finready"
+keywords:
+  - data quality
+  - data readiness
+  - finance
+  - forecasting
+  - pre-registration
