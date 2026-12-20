@@ -21,7 +21,7 @@ Status: **v0.1 pilot**. Everything here is synthetic and seed-generated. No real
 
 ```bash
 pip install -e ".[test]"
-pytest                                   # 39 tests
+pytest                                   # 45 tests
 python -m finready.experiment --reps 5 --out results   # about 6 minutes on 2 cores
 python -m finready.experiment --from-csv --out results # re-analyze without rerunning
 ```
@@ -52,11 +52,22 @@ Pre-registered and committed before the data existed (see `results/PREREG.sha256
 - H4 (restatements and lineage breaks do not hurt forecasts): supported.
 - Ten replicate ledgers; intervals are approximate. Synthetic data, forecasting only, no LLM results.
 
+## Confirmatory result (PREREGISTRATION_v2.md; seeds 200-229; 1590 conditions)
+
+Pre-registered with its analysis code and tagged `prereg-v2` before the data existed (see `results/PREREG_v2.sha256`). Full table: `results_v2/confirmatory_v2_summary.md`. (`results_v2/pilot_summary.md` is the experiment script's standard descriptive output for these seeds.)
+
+- H1 (replication of v1 H1): supported in the mart view (rho 0.136, Holm p 0.003). Not supported in the gl view: significant (Holm p 0.003) but the point estimate of 0.096 is below the registered 0.10 minimum.
+- H5 (counting reconciliation twice in the finance score): **supported in both views**, rho improves by about 0.16.
+- H6 (rank by the generic score, break ties with the finance score, vs generic alone): supported in the mart view (+0.015), not in the gl view (+0.005). A real but very small gain.
+- H7 (worst single check vs equal-weight composite) and H8 (worst finance check vs finance average): **not supported**, as expected. Taking the minimum does not help.
+- H4 repeated: restatements and lineage breaks still do not hurt forecasts.
+- Overall, generic-DQ rho is about 0.70 on these seeds; the weighted composite about 0.44.
+
 ## Known limits (please keep these when citing)
 
 - Defects and checks were designed together; an independent defect taxonomy or real-world incident data is needed for external validity.
 - Synthetic data, one forecasting task, five replicate ledgers. No LLM results yet: the QA harness is built and tested, but no language model has been run through it.
-- Equal weights are a placeholder. Alternative aggregations in the summary were chosen after seeing the data and are exploratory only; pre-register before testing on fresh seeds.
+- Equal weights are a placeholder. The worst-check aggregations from the pilot were tested in v2 and did not help; the v2 weights reuse v1's pilot-informed weights.
 - Cell-level completeness is deliberately low-sensitivity (a null amount is one cell among many); the harness shows the cost of that.
 - A performance-based score in the style of Jouseau et al. is not implemented; baselines are completeness-only and a generic-DQ mean. No ISO/IEC 5259-2 implementation is included (the standard is paywalled and was not read in full).
 
@@ -81,7 +92,6 @@ Queries run in a read-only in-memory SQLite database; malformed SQL counts as a 
 
 ## Next steps
 
-1. Pre-register hypotheses and weights; rerun on fresh seeds.
-2. Run two or three LLMs through the QA harness, repeated for variance, with and without the semantic layer.
-3. Add combined and more realistic (non-uniform, correlated) defects; add a performance-based baseline.
-4. Re-check prior work in full text before any claims of novelty (Budach et al., Jouseau et al., Maurino).
+1. Run two or three LLMs through the QA harness, repeated for variance, with and without the semantic layer.
+2. Add combined and more realistic (non-uniform, correlated) defects; add a performance-based baseline.
+3. Re-check prior work in full text before any claims of novelty (Budach et al., Jouseau et al., Maurino).
