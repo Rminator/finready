@@ -82,7 +82,7 @@ Pre-registered with its analysis code and tagged `prereg-v2` before the data exi
 ## Known limits (please keep these when citing)
 
 - Defects and checks were designed together; an independent defect taxonomy or real-world incident data is needed for external validity.
-- Synthetic data, one forecasting task, five replicate ledgers. No LLM results yet: the QA harness is built and tested, but no language model has been run through it.
+- Synthetic data, one forecasting task, and few replicate ledgers (5 in the pilot, 10 in study v1, 30 in study v2). No LLM results yet: the QA harness is built and tested, but no language model has been run through it.
 - Equal weights are a placeholder. The worst-check aggregations from the pilot were tested in v2 and did not help; the v2 weights reuse v1's pilot-informed weights.
 - Cell-level completeness is deliberately low-sensitivity (a null amount is one cell among many); the harness shows the cost of that.
 - A performance-based score in the style of Jouseau et al. is not implemented; baselines are completeness-only and a generic-DQ mean. No ISO/IEC 5259-2 implementation is included (the standard is paywalled and was not read in full).
