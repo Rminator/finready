@@ -33,6 +33,22 @@ damaged = inject_combined(clean, {"recon_gap": 0.2, "late_posting": 0.3}, seed=0
 print(readiness_report(damaged)["scores"])
 ```
 
+### New here? Start with this example
+
+`python examples/first_look.py` makes a clean ledger, damages a copy and compares the scores. Two of the eight checks notice (the other six stay at 1.000):
+
+```text
+check                 clean  damaged  what it found
+reconciliation        1.000    0.882  {'abs_gap_share': 0.11823711941085309, 'cells': 288}
+timeliness            1.000    0.684  {'late_postings': 1629}
+average (composite)   1.000    0.946
+```
+
+- A score of 1 means the check found no problem; lower means more of the data is affected.
+- **Reconciliation** fell because the general ledger no longer matches the detailed records: the gap is about 12% of their total value.
+- **Timeliness** fell because 1,629 entries were posted after the books closed.
+- The average still looks high at 0.946, so read the individual checks, not just the average.
+
 ## Pilot result (forecasting task, 5 replicate ledgers, 265 conditions)
 
 Read `results/pilot_summary.md` for the full tables. In short:
