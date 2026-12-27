@@ -7,6 +7,15 @@ authors:
   - family-names: "Gaonkar"
     given-names: "Nitin"
 version: "0.1.0"
+date-released: "2026-12-26"
+doi: 10.5281/zenodo.25666337
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25666337
+    description: "This version, v0.1.0"
+  - type: doi
+    value: 10.5281/zenodo.25666336
+    description: "All versions of finready (leads to the newest one)"
 license: Apache-2.0
 repository-code: "https://github.com/Rminator/finready"
 keywords:

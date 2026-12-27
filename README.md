@@ -1,6 +1,7 @@
 # finready
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25666336.svg)](https://doi.org/10.5281/zenodo.25666336)
 
 Interpretable finance data-readiness checks, a synthetic-ledger generator with known ground truth, graded defect injectors, and a harness for testing whether a readiness score predicts how badly AI-assisted analytics and forecasting degrade.
 
@@ -86,6 +87,13 @@ Pre-registered with its analysis code and tagged `prereg-v2` before the data exi
 - Equal weights are a placeholder. The worst-check aggregations from the pilot were tested in v2 and did not help; the v2 weights reuse v1's pilot-informed weights.
 - Cell-level completeness is deliberately low-sensitivity (a null amount is one cell among many); the harness shows the cost of that.
 - A performance-based score in the style of Jouseau et al. is not implemented; baselines are completeness-only and a generic-DQ mean. No ISO/IEC 5259-2 implementation is included (the standard is paywalled and was not read in full).
+
+## How to cite
+
+- **The v0.1.0 code and results:** [10.5281/zenodo.25666337](https://doi.org/10.5281/zenodo.25666337). This DOI always points to that exact version.
+- **The project in general:** [10.5281/zenodo.25666336](https://doi.org/10.5281/zenodo.25666336). This DOI always leads to the newest version.
+
+Citation details are also in [CITATION.cff](CITATION.cff). Please keep the known limits above when citing results.
 
 ## Using a real model in the QA harness
 
