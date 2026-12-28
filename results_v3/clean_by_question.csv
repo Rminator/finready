@@ -1,0 +1,17 @@
+prompt,template,correct
+schema_only,active_customers,1.0
+schema_only,avg_invoice_value,1.0
+schema_only,gross_margin_pct,0.9855555555555555
+schema_only,mom_growth_pct,1.0
+schema_only,operating_income,1.0
+schema_only,revenue,1.0
+schema_only,revenue_region,1.0
+schema_only,top_product,1.0
+semantic_layer,active_customers,1.0
+semantic_layer,avg_invoice_value,1.0
+semantic_layer,gross_margin_pct,1.0
+semantic_layer,mom_growth_pct,1.0
+semantic_layer,operating_income,1.0
+semantic_layer,revenue,1.0
+semantic_layer,revenue_region,1.0
+semantic_layer,top_product,1.0
