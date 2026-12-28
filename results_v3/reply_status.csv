@@ -1,0 +1,4 @@
+model,prompt,status,n
+claude-sonnet-5-6,semantic_layer,ok,1050
+claude-sonnet-5-6,schema_only,ok,1049
+claude-sonnet-5-6,schema_only,continued,1

@@ -16,13 +16,14 @@ Status: **v0.1 pilot**. Everything here is synthetic and seed-generated. No real
 | `injectors.py` | Eight seeded defect injectors (one per check), graded by level, combinable. |
 | `forecasting.py` | Rolling-origin one-step revenue forecasts (ETS, seasonal naive, OLS trend plus seasonality), judged against clean ground truth. |
 | `qa.py` | Question set plus SQLite execution harness for text-to-SQL models, with `schema_only` and `semantic_layer` prompt conditions. Bring your own model: `model_fn(prompt, question) -> sql`. The bundled `reference_model` is a rule-based stand-in, **not an LLM**. |
+| `v3_*.py`, `confirmatory_v3.py` | Study v3: puts the questions to Claude through Claude Code, scores the saved queries and runs the pre-registered tests. |
 | `experiment.py` | The pilot experiment and its analysis. |
 
 ## Quick start
 
 ```bash
 pip install -e ".[test]"
-pytest                                   # 45 tests
+pytest                                   # 76 tests
 python -m finready.experiment --reps 5 --out results   # about 6 minutes on 2 cores
 python -m finready.experiment --from-csv --out results # re-analyze without rerunning
 ```
@@ -80,10 +81,20 @@ Pre-registered with its analysis code and tagged `prereg-v2` before the data exi
 - H4 repeated: restatements and lineage breaks still do not hurt forecasts.
 - Overall, generic-DQ rho is about 0.70 on these seeds; the weighted composite about 0.44.
 
+## Confirmatory result (PREREGISTRATION_v3.md; Claude Sonnet 5.6; seeds 300-319; 1060 conditions)
+
+The first run with a language model. Pre-registered with its code and tagged `prereg-v3` before the data existed. Claude Sonnet 5.6, asked through Claude Code, wrote SQL for 700 questions in each of three repeats, and the queries were run on every damaged ledger. Write-up: [results_v3/README.md](results_v3/README.md).
+
+- H9 (the semantic layer helps on clean data): **not supported** (+0.002, Holm p 0.29). Claude was already 99.8% right without it.
+- H10 (the semantic layer is more exposed to finance defects): supported. It lost 5.9 percentage points more accuracy. This is partly built in, because it points the model to tables these defects change.
+- H11 (the generic score ranks harm better than the equal-weight composite): supported (rho higher by 0.34). This counts against the composite as an overall score.
+- H12 (finance checks see harm that generic checks miss): supported (rho 0.51 where the generic score is perfect).
+- One model from one company, on synthetic ledgers. These results do not cover AI models in general.
+
 ## Known limits (please keep these when citing)
 
 - Defects and checks were designed together; an independent defect taxonomy or real-world incident data is needed for external validity.
-- Synthetic data, one forecasting task, and few replicate ledgers (5 in the pilot, 10 in study v1, 30 in study v2). No LLM results yet: the QA harness is built and tested, but no language model has been run through it.
+- Synthetic data, one forecasting task, one question-answering task with eight question types, and few replicate ledgers (5 in the pilot, 10 in study v1, 30 in study v2, 20 in study v3). Only one language model has been tested, Claude Sonnet 5.6 through Claude Code.
 - Equal weights are a placeholder. The worst-check aggregations from the pilot were tested in v2 and did not help; the v2 weights reuse v1's pilot-informed weights.
 - Cell-level completeness is deliberately low-sensitivity (a null amount is one cell among many); the harness shows the cost of that.
 - A performance-based score in the style of Jouseau et al. is not implemented; baselines are completeness-only and a generic-DQ mean. No ISO/IEC 5259-2 implementation is included (the standard is paywalled and was not read in full).
@@ -116,6 +127,6 @@ Queries run in a read-only in-memory SQLite database; malformed SQL counts as a 
 
 ## Next steps
 
-1. Run two or three LLMs through the QA harness, repeated for variance, with and without the semantic layer.
+1. Run models from other companies through the QA harness, with harder questions, since Claude was almost perfect on clean ledgers. This needs a new plan and new seeds.
 2. Add combined and more realistic (non-uniform, correlated) defects; add a performance-based baseline.
 3. Re-check prior work in full text before any claims of novelty (Budach et al., Jouseau et al., Maurino).
